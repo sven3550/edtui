@@ -117,6 +117,7 @@ pub enum KeyCode {
     End,
     PageUp,
     PageDown,
+    F(u8),
 }
 
 impl From<char> for KeyCode {
@@ -143,6 +144,18 @@ impl From<crossterm::event::KeyCode> for KeyCode {
             CTKeyCode::End => KeyCode::End,
             CTKeyCode::PageUp => KeyCode::PageUp,
             CTKeyCode::PageDown => KeyCode::PageDown,
+            CTKeyCode::F(1) => KeyCode::F(1),
+            CTKeyCode::F(2) => KeyCode::F(2),
+            CTKeyCode::F(3) => KeyCode::F(3),
+            CTKeyCode::F(4) => KeyCode::F(4),
+            CTKeyCode::F(5) => KeyCode::F(5),
+            CTKeyCode::F(6) => KeyCode::F(6),
+            CTKeyCode::F(7) => KeyCode::F(7),
+            CTKeyCode::F(8) => KeyCode::F(8),
+            CTKeyCode::F(9) => KeyCode::F(9),
+            CTKeyCode::F(10) => KeyCode::F(10),
+            CTKeyCode::F(11) => KeyCode::F(11),
+            CTKeyCode::F(12) => KeyCode::F(12),
             _ => unimplemented!(),
         }
     }
